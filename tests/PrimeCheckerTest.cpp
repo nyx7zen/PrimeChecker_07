@@ -1,4 +1,4 @@
-#include "PrimeChecker.h"
+#include "../include/PrimeChecker.cpp"
 #include <cassert>
 #include <iostream>
 #include <string>

@@ -1,2 +1,0 @@
-PrimeCheckerTest 1 0.02002
----

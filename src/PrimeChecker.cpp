@@ -1,4 +1,4 @@
-#include "PrimeChecker.h"
+#include "../include/PrimeChecker.h"
 #include <cmath>
 #include <stdexcept>
 

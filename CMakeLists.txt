@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.10...3.28)
+
 project(PrimeChecker LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -6,12 +7,26 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include_directories(include)
 
-add_library(prime_checker src/PrimeChecker.cpp)
+# 메인 실행파일
+add_executable(PrimeChecker
+    src/main.cpp
+    src/PrimeChecker.cpp
+)
 
-add_executable(prime_checker_app src/main.cpp)
-target_link_libraries(prime_checker_app prime_checker)
+# GoogleTest 포함
+add_subdirectory(googletest-1.16.0)
+
+# 테스트 실행파일
+add_executable(PrimeCheckerTest
+    test/PrimeCheckerTest.cpp
+    src/PrimeChecker.cpp
+)
+
+target_link_libraries(PrimeCheckerTest
+    gtest_main
+)
+
+target_include_directories(PrimeCheckerTest PRIVATE include)
 
 enable_testing()
-add_executable(prime_checker_test tests/PrimeCheckerTest.cpp)
-target_link_libraries(prime_checker_test prime_checker)
-add_test(NAME PrimeCheckerTest COMMAND prime_checker_test)
+add_test(NAME PrimeCheckerTest COMMAND PrimeCheckerTest)
